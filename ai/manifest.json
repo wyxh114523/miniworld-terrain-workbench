@@ -1,0 +1,57 @@
+{
+  "schema": "sandbox-workbench-ai-manifest/v1",
+  "projectFormat": {
+    "format": "sandbox-workbench",
+    "version": 3,
+    "extension": ".sandbox.json",
+    "savesDir": "saves/",
+    "backupDir": "saves/.backup/",
+    "encoding": "palette (1-based real IDs & {id:667,color,name?}) + chunks ({ 'cx,cz': [[lx,y,lz,sx,sy,sz,pIdx],...] })"
+  },
+  "worldRules": {
+    "coordSystem": "Right-handed integer grid (X, Y, Z), X/Z unlimited including negatives, Y in [0, 255]",
+    "defaultGround": {
+      "Y=0": "1 (地心基石 / bedrock)",
+      "Y=1..3": "104 (岩石)",
+      "Y=4..5": "101 (土块)",
+      "Y=6": "100 (长草土块 / grass surface)",
+      "Y>=7": "0 (空气 — build starting at Y=7 so structures sit cleanly on the grass!)"
+    },
+    "origin": [0, 7, 0]
+  },
+  "blockCatalog": {
+    "csv": "data/迷你世界方块ID表.csv",
+    "officialCount": 888,
+    "customColorBlockId": 667,
+    "customColorSpec": "Use real official IDs first (e.g. 422 粗制石砖, 104 岩石, 206 木板, 632 透明玻璃块). When no official block matches the desired color, use '667:#RRGGBB:标签' or { id: 667, color: '#RRGGBB', name: '...' } — renders in 3D and exports directly as Block:replaceBlock(667, ..., '0xRRGGBB') even in native mode."
+  },
+  "entrypoints": {
+    "guide": "AI_GUIDE.md",
+    "nodeSdk": "ai/builder.js",
+    "pythonSdk": "ai/builder.py",
+    "cli": "ai/cli.js",
+    "exampleCastle": "ai/examples/build_castle.js"
+  },
+  "modelingCapabilities": [
+    "box", "carveBox", "cylinder", "carveCylinder", "cone", "sphere", "dome",
+    "gableRoof", "hipRoof", "arch", "stairs", "spiralStairs", "crenellations",
+    "line3d", "bezier", "polygonExtrude",
+    "voxelizeMesh", "voxelizeObj", "voxelizeSDF",
+    "sub/stamp (modular components + 90deg rotY)", "mirror", "weather",
+    "stats", "renderAscii (top/front/slice)", "fromProjectDoc/loadProject"
+  ],
+  "httpApi": {
+    "defaultBaseUrl": "http://127.0.0.1:7788",
+    "endpoints": [
+      "GET  /api/ai/info",
+      "GET  /api/blocks?q=&cat=&id=&near=&limit=",
+      "POST /api/ai/build",
+      "POST /api/ai/voxelize-obj",
+      "GET  /api/projects",
+      "GET  /api/projects/:name",
+      "GET  /api/projects/:name/meta",
+      "GET  /api/projects/:name/summary",
+      "POST /api/projects/:name"
+    ]
+  }
+}
